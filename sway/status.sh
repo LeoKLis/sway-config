@@ -20,7 +20,7 @@ echo_battery() {
 		echo 🗲
 	elif [ "$1" = "Discharging" ]; then
 		if [ $battery_status_percentage -gt 40 ]; then
-			echo 🔋 
+			echo 🔋
 		else
 			echo 🪫
 		fi
@@ -33,7 +33,7 @@ echo_audio_volume() {
 	elif [ $1 -gt 0 ]; then
 		echo 🕩
 	else
-		echo 🕨 
+		echo 🕨
 	fi
 }
 

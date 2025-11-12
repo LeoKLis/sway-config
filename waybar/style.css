@@ -1,0 +1,78 @@
+* {
+  font-family: "Material Design Icons", "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Font Awesome 6 Brands", monospace;
+  font-size: 12pt;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: #1d1616;
+  color: #eeeeee;
+  border-bottom: 2px solid #555555;
+}
+
+.modules-right,
+.modules-left,
+.modules-center {
+  /*padding: 3px 0px 3px 0px;*/
+  margin: 0 8px;
+}
+
+#workspaces button {
+  margin: 3px 0;
+  padding: 0 8px;
+  color: #a6adc8;
+  border: none;
+}
+
+#workspaces button.focused {
+  color: #1d1616;
+  background: #d84040;
+  border-radius: 2px;
+  font-weight: bold;
+}
+
+#workspaces button:hover {
+  background: rgba(216, 64, 64, 0.2);
+}
+
+#mode {
+    padding: 0 8px; 
+}
+
+#memory,
+#language,
+#bluetooth,
+#pulseaudio,
+#battery,
+#network {
+  border-left: 2px solid #555555;
+  padding: 3px 10px;
+  color: #eeeeee;
+}
+
+#network {
+  border-right: 2px solid #555555;
+}
+
+#clock {
+  color: #eeeeee;
+}
+
+#battery.warning {
+  color: #f38ba8;
+}
+
+#battery.critical {
+  color: #f38ba8;
+  animation: blink 0.5s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
+}
+

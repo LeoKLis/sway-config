@@ -1,0 +1,38 @@
+#window {
+    background-color: rgba(29, 22, 22, 0.95);
+    border: 3px solid #8e1616;
+    color: #eeeeee;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    padding-bottom: 3px;
+    font-size: 13pt;
+    font-weight: bold;
+}
+
+#input {
+    margin: 10px;
+    padding: 8px 12px;
+    border: none;
+    /*background-color: rgba(142, 22, 22, 0.7);
+    color: #eeeeee;*/
+    background-color: #eeeeee;
+    color: #1d1616;
+}
+
+#entry {
+    margin: 0 3px 0 3px;
+    padding: 10px 16px;
+}
+
+#entry:selected {
+    background-color: #eeeeee;
+    border: 3px solid #666666;
+}
+
+#text:selected {
+    color: #1d1616;
+}
+
+#text {
+    margin-left: 10px;
+}
+

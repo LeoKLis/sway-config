@@ -18,7 +18,18 @@ set $term foot
 # Your preferred application launcher
 set $menu pgrep wofi >/dev/null 2>&1 && killall wofi || wofi --show drun
 
-bindsym $mod+Shift+Print exec sway-screenshot -m region
+
+# bindsym $mod+Shift+Print exec sway-screenshot -m region
+bindsym $mod+Shift+Print exec grim -g "$(slurp)" ~/Pictures/screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png
+bindsym $mod+Print exec grim -g "$(slurp)" - | wl-copy
+bindsym $mod+Control+Space exec ~/.config/waybar/scripts/status.sh click; exec pkill -RTMIN+8 waybar
+
+# Clipboard config
+exec_always bash -c "sleep 1 && wl-paste --watch cliphist store --all"
+bindsym $mod+shift+v exec cliphist list | wofi --dmenu | cliphist decode | wl-copy
+
+font pango:JetBrains Mono 10, Material Icons 10
+
 
 include /etc/sway/config-vars.d/*
 
@@ -28,12 +39,11 @@ include /etc/sway/config-vars.d/*
 # This is commented in Debian, because the Sway wallpaper files are in a separate
 # package `sway-backgrounds`. Installing this package drops a config file to
 # /etc/sway/config.d/
-output * bg $HOME/Pictures/forest_green.jpg fill
+output * bg $HOME/Pictures/image-sea-shore.jpg fill
 #
 # Example configuration:
 #
 #   output HDMI-A-1 resolution 1920x1080 position 1920,0
-output eDP-1 scale 1.2
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
@@ -52,14 +62,16 @@ output eDP-1 scale 1.2
 
 ### Input configuration
 #
-# Example configuration:
-#
-#   input "2:14:SynPS/2_Synaptics_TouchPad" {
-#       dwt enabled
-#       tap enabled
-#       natural_scroll enabled
-#       middle_emulation enabled
-#   }
+
+input * {
+    xkb_layout us,hr
+}
+
+input "2:10:TPPS/2_ALPS_TrackPoint" {
+    accel_profile flat
+    pointer_accel 0.2
+}
+
 #
 # You can get the names of your inputs by running: swaymsg -t get_inputs
 # Read `man 5 sway-input` for more information about this section.
@@ -72,28 +84,23 @@ output eDP-1 scale 1.2
     bindsym $mod+Return exec $term
 
     # Kill focused window
-    #bindsym $mod+Shift+q kill
+    # bindsym $mod+Shift+q kill
     bindsym $mod+q kill
 
     # Start your launcher
     bindsym $mod+d exec $menu
 
-    # Start firefox
-    bindsym $mod+b exec firefox
-
-    # Start file manager
-    bindsym $mod+m exec nautilus
-
     # Lock screen
     bindsym $mod+Shift+s exec swaylock -f -c 1d1d1d
+
+    # Change keyboard layout
+    bindsym $mod+Shift+a exec "swaymsg input type:keyboard xkb_switch_layout next"
 
     default_border pixel
 
 # Window border colors (border, bg, text, index, child_border)
-    client.focused #a6424b #a6424b #a6424b #a6424b #a6424b
-    client.unfocused #593134 #593134 #593134 #593134 #593134
-
-    # Drag floating windows by holding down $mod and left mouse button.
+    client.focused #d84040 #d84040 #d84040 #d84040 #d84040
+    client.unfocused #595959 #595959 #595959 #595959 #595959
     # Resize them with right mouse button + $mod.
     # Despite the name, also works for non-floating windows.
     # Change normal to inverse to use left mouse button for resizing and right
@@ -217,6 +224,7 @@ mode "resize" {
     bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
+
 #
 # Utilities:
 #
@@ -224,9 +232,9 @@ bindsym $mod+r mode "resize"
     #bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
     bindsym --locked XF86AudioMute exec pamixer --toggle-mute
     #bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
-    bindsym --locked XF86AudioLowerVolume exec pamixer --decrease 5
+    bindsym --locked XF86AudioLowerVolume exec pamixer -d 5
     #bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-    bindsym --locked XF86AudioRaiseVolume exec pamixer --increase 5
+    bindsym --locked XF86AudioRaiseVolume exec pamixer -i 5
     #bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
     # Special keys to adjust brightness via brightnessctl
     bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
@@ -241,27 +249,24 @@ bindsym $mod+r mode "resize"
 #     xkb_options "caps:swapescape"
 # }
 
+#
+# Monitor setup (HDMI-A-1 upper, eDP-1 lower)
+#
+output HDMI-A-1 pos 0 0
+output eDP-1 pos 0 1080
+output eDP-1 scale 1.2
+
 gaps inner 2px
 gaps outer 2px
 
-#
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
+exec_always pkill waybar
+exec_always waybar
+exec_always nm-tray
+exec lx-polkit
 
-    # Status bar config. Updates every 0.1 s.
-    status_command while $HOME/.config/sway/status.sh; do sleep 0.1; done
-
-    colors {
-	statusline #fbdbd8
-        background #3c3836aa
-        
-        # Outline, Background, Foreground
-        inactive_workspace #282828 #282828 #928374
-        focused_workspace #83a598 #458588 #eddbb2
-    }
-}
+for_window [app_id="pavucontrol"] floating enable, resize set 900 700, move position center
+for_window [app_id="nmtui-floating"] floating enable, resize set 1000 700, move position center
+for_window [app_id="htop-floating"] floating enable, resize set 1000 700, move position center
+for_window [app_id="godot"] floating enable, move position center
 
 include /etc/sway/config.d/*
